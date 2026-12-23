@@ -95,7 +95,7 @@ window.SC = {
     water(g, 0, h * .925, w, h * .08, t, .9);
     // jezírko
     if (on(.55, .9)) { g.save(); water(g, X(.02), h * .79, V * .92, h * .16, t, .8); g.restore(); for (const [a, b, r, f] of [[.12, .86, .05, 1], [.24, .9, .07, 0], [.36, .83, .045, 1], [.5, .9, .075, 1], [.66, .85, .05, 0], [.76, .91, .06, 1]]) lily(g, X(a), h * b, V * r * .8, f); reeds(g, X(.78), X(.98), h * .95, u * .82, 9, 4, t); reeds(g, X(-.04), X(.08), h * .97, u * .5, 5, 14, t);
-      g.strokeStyle = tone(.05); g.lineWidth = 10; g.beginPath(); g.moveTo(X(.7), h * .9); g.quadraticCurveTo(X(.71), h * .7, X(.66), h * .5); g.stroke(); spr(g, 'lednacek', X(.66), h * .57, u * .56 * sm, .2 + s.mx * .7); }
+      g.strokeStyle = tone(.05); g.lineWidth = 10; g.beginPath(); const LH = u * .56 * sm, LY = Math.max(h * .57, (N.saysB || 0) + 14 + LH * .81), LD = LY - h * .57; g.moveTo(X(.7), h * .9 + LD); g.quadraticCurveTo(X(.71), h * .7 + LD * .5, X(.66), h * .5 + LD); g.stroke(); spr(g, 'lednacek', X(.66), LY, LH, .2 + s.mx * .7); }
     // lemuři, plazi, dvorek
     if (on(1.5, .9)) { spr(g, 'kata', X(1.42), y + h * .03, u * .98 * sm, s.mx); spr(g, 'kata', X(1.68), y + h * .02, u * .66 * sm, 1 - s.mx, 1); g.fillStyle = tone(.18); ell(g, X(1.93), y - h * .02, V * .1, h * .05); spr(g, 'chameleon', X(1.95), y - h * .0, u * .4 * sm, (t * .14) % 1); }
     // tůně: rys, zebra, velbloud
@@ -106,14 +106,14 @@ window.SC = {
   owls(g, w, h, s) {
     const p = N.owls ?? .6, tall = h > w * 1.1, S = Math.min(h * (tall ? .3 : .46), w * (tall ? .6 : .3));
     g.fillStyle = tone(.9); ell(g, w * (tall ? .78 : .86), h * .17, S * .2, S * .2); g.fillStyle = tone(.62); ell(g, w * (tall ? .78 : .86) - S * .05, h * .17 + S * .03, S * .05, S * .04); ell(g, w * (tall ? .78 : .86) + S * .07, h * .17 - S * .07, S * .035, S * .03);
-    const P = tall ? [[.3, .34, .8], [.7, .52, .92], [.3, .72, 1], [.72, .92, 1.1]] : [[.14, .5, .8], [.38, .42, .95], [.62, .56, 1.05], [.83, .82, 1.25]];
+    const P = tall ? [[.3, .34, .8], [.7, .52, .92], [.3, .72, 1], [.72, .92, 1.1]] : [[.14, .36, .8], [.38, .36, .95], [.64, .4, 1.05], [.83, .82, 1.25]];
     P.forEach(([x, y, k], i) => { const a = ss(i * .2, i * .2 + .34, p); if (a <= 0) return; const e = 1 - Math.pow(1 - a, 3); spr(g, 'sova', w * mix(x - .28, x, e), h * mix(y + .5, y, e) + S * k * .4 + Math.sin(s.t * 1.1 + i * 2) * 8, S * k * mix(.5, 1, e), calm.matches ? .1 + i * .2 : (s.t * (.62 + i * .05) + i * .27) % 1, 0, 1); });
   },
   pavilon(g, w, h, s) { const n = 13, c = w / n, p = N.pav ?? 1; for (let i = 0; i < n; i++) { const a = ss(i / n * .7, i / n * .7 + .3, p), hh = h * (.62 + .3 * rnd(i * 2.3 + 1)) * a, x = i * c, y = h; if (hh < 4) continue; g.fillStyle = tone(.74); g.fillRect(x + c * .06, y - hh, c * .88, hh); g.fillStyle = tone(.08); g.fillRect(x + c * .06, y - hh, c * .88, h * .035); g.fillRect(x + c * .06, y - h * .03, c * .88, h * .03);
       const k = ['kata', 'lvicek', 'kosman', 'kata', 'lvicek'][i % 5]; g.save(); g.beginPath(); g.rect(x + c * .06, y - hh + h * .035, c * .88, hh); g.clip(); if (a > .6) spr(g, k, x + c * (k === 'kosman' ? .5 : .54), y - h * .02, Math.min(c * (k === 'kosman' ? .86 : 1.25), hh * .8), .5 + .5 * Math.sin(s.t * .6 + i * 1.3)); if (a > .6 && hh > c * 2.5) { const k2 = ['kosman', 'kata', 'lvicek', 'lvicek', 'kosman'][i % 5], yy = y - Math.max(c * 1.5, hh * .52); g.fillStyle = tone(.1); g.fillRect(x, yy, c, h * .016); spr(g, k2, x + c * .5, yy + (k2 === 'kata' ? c * .04 : c * .16), c * (k2 === 'kosman' ? .8 : 1.05), .5 + .5 * Math.sin(s.t * .5 + i * 2.1), i % 2); } g.restore(); } },
   les(g, w, h, s) {
     const d = s.d ?? N.day ?? .3, y = h * .8, lit = ss(.55, .8, d), sx = w * mix(.1, .92, d), sy = h * (.78 - Math.sin(cl(d) * Math.PI) * (s.d ? .6 : .4));
-    const no = s.d ? 0 : ss(.84, .95, d), R = Math.min(w, h) * .075; if (no < 1) { g.fillStyle = tone(.16, 1, 1 - no); ell(g, sx, sy, R, R); } if (no > 0) { const mx = w * .8, my = h * (w < 700 ? .5 : .36); g.fillStyle = tone(.1, 1, no); ell(g, mx, my, R * .8, R * .8); }
+    const no = s.d ? 0 : ss(.84, .95, d), R = Math.min(w, h) * .075; if (no < 1) { g.fillStyle = tone(.16, 1, 1 - no); ell(g, sx, sy, R, R); } if (no > 0) { const mx = w * .8, my = Math.max(h * (w < 700 ? .5 : .36), (N.hoursB || 0) + 14 + R * .8); g.fillStyle = tone(.1, 1, no); ell(g, mx, my, R * .8, R * .8); }
     const m1 = w < 700 ? 9 : 26, m2 = w < 700 ? 6 : 15; for (let i = 0; i < m1; i++) spruce(g, w * (i / (m1 - 1)) + (rnd(i) - .5) * 40, y - h * .02, h * (.24 + .15 * rnd(i + 3)) * (s.d ? 1.3 : 1), .66);
     for (let i = 0; i < m2; i++) { const x = w * (i / (m2 - 1)) + (rnd(i + 40) - .5) * 60; if (Math.abs(x - w * .6) < Math.min(w, h) * .3) continue; spruce(g, x, y + h * .03, h * (.32 + .17 * rnd(i + 23)) * (s.d ? 1.35 : 1), .2); }
     cabin(g, w * .6, y + h * .035, Math.min(w * .42, h * (s.d ? .42 : .38)), lit);
@@ -140,7 +140,7 @@ window.SC = {
   slonBazen(g, w, h, s) { const H = Math.min(h * .98, w * 1.02); spr(g, 'slon', w * .52, h * .97, H, .5 + .5 * Math.sin(s.t * .5)); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.fillRect(0, h * .68, w, h); g.globalCompositeOperation = 'source-over'; for (let j = 0; j < 11; j++) { const yy = h * (.685 + j * .031), q = g.createLinearGradient(0, 0, w, 0); for (let i = 0; i <= 8; i++) q.addColorStop(i / 8, tone(.1, 0, .22 + .6 * Math.pow(.5 + .5 * Math.sin(i * 1.5 - s.t * 1.8 + j * .9), 2))); g.fillStyle = q; g.fillRect(0, yy, w, h * .018); } },
   ostrovy(g, w, h, s) { const L = [[.27, .4, .19, 0], [.6, .24, .15, 1], [.84, .5, .15, 0], [.46, .76, .17, 1], [.8, .87, .13, 0]]; const m = Math.min(w, h * 1.3); L.forEach(([x, y, r, f], i) => { const X = w * x, Y = h * y, R = m * r; g.fillStyle = tone(.38); ell(g, X, Y, R, R * .3); for (let k = 0; k < 11; k++) { const a = rnd(i * 20 + k), b = rnd(i * 20 + k + 60), tx = X + (k / 10 - .5) * R * 1.7, th = R * (.4 + .42 * b) * (1 - Math.abs(k / 10 - .5) * .7); g.fillStyle = tone(.3); g.fillRect(tx - 2, Y - th * .7, 4, th * .7); g.fillStyle = tone(.4 + .22 * a); ell(g, tx, Y - th * .8, R * .17, th * .34); } g.fillStyle = tone(0, 0, 1); ell(g, X, Y - R * .22, R * .3, R * .36); spr(g, 'lvicek', X, Y + R * .1, R * .8, .5 + .5 * Math.sin(s.t * .7 + i * 2), f); }); },
   // malý portrét: data-m="druh,výška,střed x,spodek y,fáze"
-  mini(g, w, h, s, o) { const [k, H, x, y, t] = o.cv.dataset.m.split(','); k === 'snake' ? snake(g, esko(w * .5, h * .5, Math.min(w, h * 1.2) * .92, 0), h * .1, 0) : spr(g, k, w * x, h * y, h * H, +t); },
+  mini(g, w, h, s, o) { const [k, H, x, y, t] = o.cv.dataset.m.split(','); k === 'snake' ? snake(g, esko(w * .5, h * .5, Math.min(w, h * 1.2) * .74, 0), h * .1, 0) : spr(g, k, w * x, h * y, h * H, +t); },
   pata(g, w, h, s) { reeds(g, 0, w, h * 1.03, h * .95, Math.max(10, w / 34 | 0), 5, s.t, .95); spr(g, 'kata', w * (w < 700 ? .74 : .84), h * 1.02, h * .92, s.mx); },
 };
 })();

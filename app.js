@@ -3,13 +3,13 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const S = Stebla, N = window.SCS, calm = S.calm, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
 // ---------- stránky ----------
-const Z = 'Jindřich Blahož – zoolog, chovatel a podnikatel', PR = ['Mé projekty – Zoo Sedlec, Resort Blatnice a Penzion Zoo Mikulov', 'Nahlédněte do proměny Zoo Sedlec. Naplánujte si pobyt v Mikulově s výletem za zvířaty nebo dovolenou v jihočeských lesích.'], ON = ['O nás – Jindřich Blahož a jeho cesta k zoologii', 'Jak se Jindřich Blahož dostal od rodinného řemesla k vlastní firmě, vedení Zoo Sedlec a spolupráci s indickým centrem Vantara?'];
+const Z = 'Blahož – krmiva, Zoo Sedlec a ubytování', PR = ['Zoo a ubytování – Zoo Sedlec, Resort Blatnice a Penzion Zoo Mikulov', 'Nahlédněte do proměny Zoo Sedlec. Naplánujte si pobyt v Mikulově s výletem za zvířaty nebo dovolenou v jihočeských lesích.'], ON = ['O nás – rodinná firma Blahož', 'Jak jsme se od rodinného řemesla dostali k vlastní firmě, vedení Zoo Sedlec a spolupráci s indickým centrem Vantara.'];
 const P = {
-  'uvod': [Z, 'Krmiva pro chovatele a zoologické zahrady, příběh Zoo Sedlec u Mikulova a pozvání do Resortu Blatnice a Penzionu Zoo Mikulov.'],
+  'uvod': [Z, 'Rodinná firma Blahož dodává krmiva chovatelům a zoologickým zahradám, vede Zoo Sedlec u Mikulova a ubytuje vás v Mikulově i na Blatnici.'],
   'maloobchod': ['Mražené myši, potkani a krmný hmyz – Blahoz.cz', 'Vyberte si myší holata, mražené myši a potkany z vlastního chovu nebo krmný hmyz. Nabízíme cvrčky i sarančata.'],
   'velkoobchod': ['Velkoobchod s krmivy pro zoo a prodejny – Blahoz.cz', 'Poptávejte dodávky krmných hlodavců a hmyzu pro zoo, prodejny a větší chovy v Česku, Německu, Polsku a Rakousku.'],
   'zoo-sedlec': PR, 'ubytovani': PR, 'pribeh': ON, 'vantara': ON, 'objednavka': ['Objednávka krmiva – Blahoz.cz', 'Dokončete objednávku mražených hlodavců a krmného hmyzu. Dostupnost, cenu a dopravu vám potvrdíme e-mailem.'],
-  'informace': ['Informace pro zákazníky – Blahoz.cz', 'Jak probíhá objednávka krmiva a jak zacházíme s vašimi údaji.'], 'kontakt': [Z, 'Krmiva pro chovatele a zoologické zahrady, příběh Zoo Sedlec u Mikulova a pozvání do Resortu Blatnice a Penzionu Zoo Mikulov.']
+  'informace': ['Informace pro zákazníky – Blahoz.cz', 'Jak probíhá objednávka krmiva a jak zacházíme s vašimi údaji.'], 'kontakt': ['Kontakt – Blahoz.cz', 'Máte dotaz ke krmivu, objednávce nebo nabídku spolupráce? Napište nám, odpovíme vám na uvedený e-mail.']
 };
 // cena omylem zapsaná v uvozovkách platí taky
 Object.values(window.KRMIVA || {}).flat().forEach(p => { if (typeof p.cena === 'string' && p.cena.trim() && !isNaN(p.cena)) p.cena = +p.cena; });
@@ -35,7 +35,7 @@ function go(first) {
   closeMenu(); const n = ++busy;
   if (first || calm.matches) return put(k);
   op.className = 'go'; op.offsetWidth; op.className = 'go in';
-  setTimeout(() => { if (n !== busy) return; put(k); const h = $('h1', el); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true });
+  setTimeout(() => { if (n !== busy) return; put(k); const h = $('h1', el); if (h) { h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
     setTimeout(() => { if (n !== busy) return; op.className = 'go out'; setTimeout(() => { if (n === busy) op.className = ''; }, 620); }, 60); }, 470);
 }
 addEventListener('hashchange', () => go());
@@ -43,7 +43,7 @@ const glide = (y) => scrollTo({ top: y, behavior: calm.matches ? 'instant' : 'sm
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) { if (!e.target.closest('#menu')) $$('#menu button').forEach(b => b.setAttribute('aria-expanded', false)); return; }
   if (e.ctrlKey || e.metaKey || e.shiftKey) return; jump = null;
-  if (a.dataset.skip !== undefined) { e.preventDefault(); const h = $('h1', el); h.tabIndex = -1; h.focus(); return; }
+  if (a.dataset.skip !== undefined) { e.preventDefault(); const h = $('h1', el); if (h) { h.tabIndex = -1; h.focus(); } return; }
   if (a.dataset.topic) $('#k-tema').value = a.dataset.topic;
   if (a.dataset.fill !== undefined) { setRows([['Pavilon plazů: myší holata', ''], ['Pavilon plazů: potkani, různé velikosti', ''], ['Drobní primáti: cvrčci', '']]); }
   const same = a.getAttribute('href') === '#' + page;
@@ -61,7 +61,7 @@ $$('.g>button', menu).forEach(b => b.onclick = () => { const o = b.getAttribute(
 addEventListener('keydown', e => { if (e.key === 'Escape') { const b = $('button[aria-expanded=true]', menu) || (menu.classList.contains('open') && burger); closeMenu(); if (b) b.focus(); } });
 
 // ---------- typografie: předložky na konci řádku, slova perexu ----------
-{ const w = document.createTreeWalker($('#main'), 4); let n; while (n = w.nextNode()) n.data = n.data.replace(/(^|[\s(])([kvszouaiKVSZOUAI]) (?=\S)/g, '$1$2\u00a0').replace(/(\d)\. (?=\S)/g, '$1.\u00a0'); }
+{ const w = document.createTreeWalker($('#main'), 4); let n; const pr = t => t.replace(/(^|[\s(])([kvszouaiKVSZOUAI]) (?=\S)/g, '$1$2\u00a0'); while (n = w.nextNode()) n.data = pr(pr(n.data)).replace(/(\d)\. (?=\S)/g, '$1.\u00a0'); }
 { const p = $('.perex'); p.innerHTML = p.textContent.split(' ').map(x => `<i>${x}</i>`).join(' '); }
 
 // ---------- scény řízené posunem ----------
@@ -82,17 +82,17 @@ function tick() {
     const p = prog(hero), sh = ss(.1, .52, p); if (hc.slat) { hc.slat.shut = sh; hc.slat.grow = Math.max(hc.slat.grow, sh); }
     perex.style.visibility = p > .4 ? 'visible' : 'hidden'; perex.style.opacity = ss(.4, .52, p);
     const n = ss(0, 1, (p - .5) / .36) * (words.length + 1); words.forEach((w, i) => w.style.setProperty('--o', i < n ? 1 : .38));
-    if (wide) { const f = prog(fan) * 2; pans.forEach((e, i) => { const o = cl(1 - Math.abs(f - i) * 1.25), g = Math.max(.16, 1 - ss(0, 1, Math.abs(f - i))); e.style.setProperty('--f', g); e.style.setProperty('--o', ss(.35, .9, o)); e.classList.toggle('on', o > .6); }); }
+    if (wide) { const f = prog(fan) * 2; pans.forEach((e, i) => { const o = cl(1 - Math.abs(f - i) * 1.25), g = Math.max(.16, 1 - ss(0, 1, Math.abs(f - i))); e.style.setProperty('--f', g); e.style.setProperty('--o', ss(.55, .9, o)); e.style.setProperty('--n', 1 - ss(.2, .5, o)); e.classList.toggle('on', o > .6); }); }
   }
   if (page === 'zoo-sedlec') {
-    const p = prog(walk) * 3, k = Math.round(p), f = p - Math.floor(p), hold = Math.floor(p) + ss(.18, .82, f); // u zastávky se kamera zdrží
+    N.saysB = says[0].parentNode.offsetTop + says[0].offsetTop + says[0].offsetHeight; const p = prog(walk) * 3, k = Math.round(p), f = p - Math.floor(p), hold = Math.floor(p) + ss(.18, .82, f); // u zastávky se kamera zdrží
     const goal = calm.matches ? k : hold; cw += (goal - cw) * (calm.matches ? 1 : .14); if (Math.abs(goal - cw) < .0005) cw = goal; N.walk = cw;
     says.forEach((s, i) => s.classList.toggle('on', i === k)); $$('button', stops).forEach((b, i) => { b.classList.toggle('on', i === k); i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); }); stops.style.setProperty('--w', (p / 3 * 100) + '%');
     N.owls = wide ? cl(prog(stage('owls')) * 1.15 + .22) : 1;
     const b = $('canvas', stage('pav')).getBoundingClientRect(); N.pav = cl((innerHeight - b.top) / (b.height * 1.05));
   }
   if (page === 'ubytovani') {
-    const p = prog(day); N.day = calm.matches ? Math.round(p * 2) / 2 * .9 + .05 : p; let i = 0; while (i < DAY.length - 2 && N.day > DAY[i + 1][0]) i++;
+    N.hoursB = $('.hours', day).getBoundingClientRect().bottom - dpin.getBoundingClientRect().top; const p = prog(day); N.day = calm.matches ? Math.round(p * 2) / 2 * .9 + .05 : p; let i = 0; while (i < DAY.length - 2 && N.day > DAY[i + 1][0]) i++;
     const a = DAY[i], b = DAY[i + 1], t = cl((N.day - a[0]) / (b[0] - a[0])), g = lerp(a[1], b[1], t), k = lerp(a[2], b[2], t);
     dpin.style.backgroundColor = `rgb(${g})`; dpin.style.color = N.day > .79 ? '#fff' : `rgb(${k})`;
     if (dc.slat) { dc.slat.sized || dc.slat.size(); dc.slat.col = [g, k, N.day > .8 ? hex('#FFE27A') : hex('#F0600A')].map(c => c.map(v => v / 255)); }
