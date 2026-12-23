@@ -29,7 +29,7 @@ function cabin(g, x, y, s, lit) { // chata: pata střechy, stín štítu, okna
   g.fillStyle = tone(.06); path(g, [[x - s * .62, y - s * .38], [x - s * .12, y - s * .86], [x + s * .44, y - s * .86], [x + s * .64, y - s * .38]]);
   g.fillStyle = tone(.8); path(g, [[x - s * .5, y - s * .41], [x - s * .12, y - s * .79], [x + s * .17, y - s * .41]]);
   g.fillStyle = tone(.04); g.fillRect(x + s * .3, y - s * 1.0, s * .08, s * .2);
-  for (const [a, b] of [[-.42, .16], [-.16, .16], [.24, .18]]) { g.fillStyle = tone(mix(.04, .85, lit), lit > .4 ? 1 : 0); g.fillRect(x + s * a, y - s * .32, s * b, s * .19); }
+  for (const [a, b] of [[-.42, .16], [-.16, .16], [.24, .18]]) { g.fillStyle = tone(lit > .4 ? .1 : .04, lit > .4 ? 1 : 0); g.fillRect(x + s * a, y - s * .32, s * b, s * .19); }
   g.fillStyle = tone(.04); g.fillRect(x + s * .02, y - s * .29, s * .1, s * .29);
   if (lit > .1 && !calm.matches) for (let i = 0; i < 5; i++) { const f = (i / 5 + (performance.now() / 9000)) % 1; g.fillStyle = tone(.5, 0, .28 * (1 - f) * lit); ell(g, x + s * (.34 + .16 * f + .05 * Math.sin(f * 9)), y - s * (1.02 + f * .7), s * (.05 + f * .11), s * (.05 + f * .09)); } }
 function castle(g, x, y, s) { // Mikulov: kopec, zámek s věží, naproti Svatý kopeček
@@ -113,7 +113,7 @@ window.SC = {
       const k = ['kata', 'lvicek', 'kosman', 'kata', 'lvicek'][i % 5]; g.save(); g.beginPath(); g.rect(x + c * .06, y - hh + h * .035, c * .88, hh); g.clip(); if (a > .6) spr(g, k, x + c * (k === 'kosman' ? .5 : .54), y - h * .02, Math.min(c * (k === 'kosman' ? .86 : 1.25), hh * .8), .5 + .5 * Math.sin(s.t * .6 + i * 1.3)); if (a > .6 && hh > c * 2.5) { const k2 = ['kosman', 'kata', 'lvicek', 'lvicek', 'kosman'][i % 5], yy = y - Math.max(c * 1.5, hh * .52); g.fillStyle = tone(.1); g.fillRect(x, yy, c, h * .016); spr(g, k2, x + c * .5, yy + (k2 === 'kata' ? c * .04 : c * .16), c * (k2 === 'kosman' ? .8 : 1.05), .5 + .5 * Math.sin(s.t * .5 + i * 2.1), i % 2); } g.restore(); } },
   les(g, w, h, s) {
     const d = s.d ?? N.day ?? .3, y = h * .8, lit = ss(.55, .8, d), sx = w * mix(.1, .92, d), sy = h * (.78 - Math.sin(cl(d) * Math.PI) * (s.d ? .6 : .4));
-    g.fillStyle = tone(.16, 1); ell(g, sx, sy, Math.min(w, h) * .075, Math.min(w, h) * .075);
+    const no = s.d ? 0 : ss(.84, .95, d), R = Math.min(w, h) * .075; if (no < 1) { g.fillStyle = tone(.16, 1, 1 - no); ell(g, sx, sy, R, R); } if (no > 0) { const mx = w * .8, my = h * (w < 700 ? .5 : .36); g.fillStyle = tone(.1, 1, no); ell(g, mx, my, R * .8, R * .8); }
     const m1 = w < 700 ? 9 : 26, m2 = w < 700 ? 6 : 15; for (let i = 0; i < m1; i++) spruce(g, w * (i / (m1 - 1)) + (rnd(i) - .5) * 40, y - h * .02, h * (.24 + .15 * rnd(i + 3)) * (s.d ? 1.3 : 1), .66);
     for (let i = 0; i < m2; i++) { const x = w * (i / (m2 - 1)) + (rnd(i + 40) - .5) * 60; if (Math.abs(x - w * .6) < Math.min(w, h) * .3) continue; spruce(g, x, y + h * .03, h * (.32 + .17 * rnd(i + 23)) * (s.d ? 1.35 : 1), .2); }
     cabin(g, w * .6, y + h * .035, Math.min(w * .42, h * (s.d ? .42 : .38)), lit);
