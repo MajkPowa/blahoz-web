@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Příběh designu Blahoz.cz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jak se spojila stébla, zvířata, velké písmo, procházka po zastávkách a kniha krmiv v jeden web.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ"><meta property="og:title" content="Příběh designu Blahoz.cz"><meta property="og:description" content="Jak se spojila stébla, zvířata, velké písmo, procházka po zastávkách a kniha krmiv v jeden web."><meta property="og:url" content="https://majkpowa.github.io/blahoz-web/pribeh-designu/"><meta property="og:image" content="https://majkpowa.github.io/blahoz-web/nahled.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--g:#fff;--i:#0B3440;--a:#FF6A13;--disp:'Eczar',Georgia,serif;--txt:'Instrument Sans','Segoe UI',system-ui,sans-serif;--pad:clamp(18px,4.4vw,72px);--out:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#0B3440;font:400 17px/1.58 var(--txt);overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+h1,h2,h3,dt.big{font-family:var(--disp);font-weight:600;line-height:1.03;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,96px)}h2{font-size:clamp(34px,4.3vw,66px)}h3{font-size:clamp(23px,1.9vw,29px);line-height:1.12}
+p{max-width:64ch;text-wrap:pretty}p+p{margin-top:1em}
+a{color:inherit;text-underline-offset:4px}
+canvas{display:block;width:100%;height:100%;outline:0 solid var(--g);color:var(--i);caret-color:var(--a)}
+:focus-visible{outline:3px solid #FF6A13;outline-offset:3px}.orange :focus-visible{outline-color:#0B3440}
+section{background:var(--g);color:var(--i);padding:clamp(60px,8vw,124px) var(--pad)}
+.petrol{--g:#0B3440;--i:#E9F2EE}.orange{--g:#FF6A13;--i:#0B3440;--a:#fff}.led{--g:#D3E6EA}.rakos{--g:#C9D84A;--i:#12382F;--a:#F0500A}.aqua{--g:#9BD0D3}.white{--g:#fff}
+.lead{font-size:clamp(19px,1.5vw,23px);line-height:1.5;margin-top:24px}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px 48px;align-items:end;min-height:min(100svh,920px);padding-top:clamp(40px,6vw,80px);padding-bottom:0}
+.top .tx{padding-bottom:clamp(40px,6vw,80px)}
+.lab{align-self:stretch;display:grid;grid-template-rows:minmax(320px,1fr) auto}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:18px 0 28px}
+.ctl label{display:grid;gap:4px;font-weight:600;font-size:16px;flex:1 1 200px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 10px) 0 50%/100% 14px no-repeat;cursor:grab;color:inherit}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:40px;background:var(--a);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:16px;height:40px;background:var(--a);border:0;border-radius:0}
+.seg{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--i)}
+.seg button{font:600 16px/1.2 var(--txt);min-height:44px;padding:8px 14px;background:none;border:0;color:inherit;cursor:pointer;flex:1 1 auto}
+.seg button:hover{text-decoration:underline;text-underline-offset:5px}
+.seg button[aria-pressed=true]{background:var(--i);color:var(--g)}
+
+table{border-collapse:collapse;width:100%;margin-top:40px}
+th,td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-top:1px solid color-mix(in srgb,var(--i) 32%,transparent);font-weight:400}
+thead th{font-weight:600;font-size:15px;border-top:2px solid}
+tbody th{font:600 23px/1.15 var(--disp);white-space:nowrap}
+tbody th a{text-decoration-thickness:1px}
+.pick th,.pick td{font-weight:500}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;align-items:end}
+.head .src{margin-top:18px;font-size:16px}
+.demo{margin-top:clamp(28px,4vw,56px);position:relative}
+.demo .cv{position:relative;height:clamp(340px,44vw,620px)}
+.demo figcaption{font-size:16px;max-width:64ch;padding-top:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(36px,4vw,60px)}
+.facts>div{border-top:2px solid;padding:16px 0 30px}
+.facts dt{font:600 23px/1.15 var(--disp);margin-bottom:8px}
+.take{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 56px;margin-top:14px}
+.take ul{padding:0;margin:14px 0 0;list-style:none}
+.take li{padding:11px 0;border-top:1px solid color-mix(in srgb,var(--i) 32%,transparent);max-width:60ch}
+
+.word{position:absolute;left:0;right:0;top:4%;text-align:center;font:700 clamp(74px,18.5vw,290px)/1 var(--disp);letter-spacing:-.03em;margin:0;max-width:none}
+#d2 canvas,.join canvas{position:absolute;inset:0}.join{position:relative;height:clamp(420px,52vw,720px)}#spojeni .word{top:9%}
+.set{min-height:clamp(260px,34vw,500px);display:flex;align-items:center;overflow:hidden}
+.set p{font:700 clamp(40px,9vw,142px)/var(--lh,1.02) var(--disp);letter-spacing:-.015em;max-width:none;text-wrap:initial;overflow-wrap:anywhere}
+.stops{display:grid;grid-template-columns:repeat(4,1fr);border:0;margin-top:0}
+.stops button{color:#fff;background:#0B3440;min-height:54px;font:600 17px/1.2 var(--txt);border:0;cursor:pointer;text-align:left;padding:8px 16px}
+.stops button[aria-pressed=true]{background:#FF6A13;color:#0B3440}
+.stops button:hover{text-decoration:underline;text-underline-offset:5px}
+.book{border-bottom:2px solid;border-top:2px solid}
+.book>button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;font:600 clamp(24px,2.4vw,36px)/1.1 var(--disp);background:none;border:0;color:inherit;text-align:left;padding:10px 0;cursor:pointer;min-height:110px}
+.book>button canvas{width:190px;height:92px;flex:none}
+.book>button span:first-of-type{flex:1}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--out)}.fold>div{overflow:hidden;visibility:hidden;transition:visibility 0s .5s}
+.open .fold{grid-template-rows:1fr}.open .fold>div{visibility:visible;transition:none}
+.fold table{margin:0 0 16px}.fold td,.fold th{vertical-align:middle}
+.blank{display:inline-block;width:5.5em;max-width:100%;border-bottom:2px dotted;height:1.1em}
+
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px}
+.sw>div{background:var(--g);color:var(--i);display:grid;grid-template-rows:210px auto;overflow:hidden}
+.sw .t{padding:16px 18px 24px;font-size:16px;line-height:1.45}.sw h3{margin-bottom:6px}.sw code{font:500 15px/1.5 var(--txt);font-variant-numeric:tabular-nums}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;margin-top:44px}
+.type .s{font:700 clamp(64px,10vw,160px)/1 var(--disp);letter-spacing:-.03em}.type .s2{font:500 clamp(40px,5.4vw,84px)/1.12 var(--txt);letter-spacing:-.02em}
+.type p{margin-top:16px}
+.ani{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 18px;margin-top:44px}
+.ani figure{padding-bottom:26px}.ani .c{height:clamp(110px,11vw,170px)}.ani figcaption{border-top:2px solid;padding-top:8px;font-weight:600;font-size:16px;line-height:1.3}
+.bars{margin-top:44px;display:grid;gap:18px}
+.bars div{display:grid;grid-template-columns:minmax(150px,300px) minmax(0,1fr);gap:6px 24px;align-items:center}
+.bars b{font:600 21px/1.15 var(--disp)}
+.bars i{display:flex;align-items:center;gap:12px;font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
+.bars i::before{content:"";height:44px;width:calc((100% - 120px)*var(--n)/5.6);background:repeating-linear-gradient(90deg,var(--i) 0 5px,transparent 5px 9px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;margin-top:44px}.two p+p{margin-top:0}
+footer{background:#0B3440;color:#E9F2EE;padding:48px var(--pad)}
+@media(max-width:900px){
+.top,.head,.take,.type,.two{grid-template-columns:minmax(0,1fr)}.top{min-height:0}.top .tx{padding-bottom:0}.lab{grid-template-rows:380px auto}
+.facts{grid-template-columns:minmax(0,1fr)}.join{height:440px}.sw{grid-template-columns:1fr 1fr}.ani{grid-template-columns:repeat(3,minmax(0,1fr))}
+table.st thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table.st,table.st tbody,table.st tr,table.st th,table.st td{display:block}table.st tr{border-top:2px solid;padding:14px 0 18px}table.st th,table.st td{border:0;padding:3px 0;white-space:normal}
+.fold tr{display:grid;grid-template-columns:1fr 1fr}.fold tr th{grid-column:1/-1}.fold td::before{content:attr(data-l);display:block;font-size:15px}.fold thead{display:none}.fold table,.fold tbody{display:block}
+.bars div{grid-template-columns:minmax(0,1fr)}.demo .cv{height:420px}.stops{grid-template-columns:1fr 1fr}
+}
+@media(max-width:460px){.sw{grid-template-columns:minmax(0,1fr)}.ani{grid-template-columns:1fr 1fr}.book>button canvas{width:110px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="top led">
+  <div class="tx">
+    <h1>Jak vznikl web pro Jindřicha Blahože</h1>
+    <p class="lead">Na začátku byl život mezi zvířaty: rodiče v zoologických zahradách, vlastní chov, firma s krmivy a od roku 2024 celá zoo. Hledali jsme jeden obraz, který to všechno udrží pohromadě.</p>
+    <p>Našli jsme ho v rákosí u jezírka v Sedlci. Svislá stébla připomínají pruhy zebry i mřížoví voliéry. Když je postavíte vedle sebe a změníte jim šířku, objeví se v nich zvíře.</p>
+  </div>
+  <div class="lab">
+    <canvas id="lab" data-s="lab" data-p="9" data-lens=".55" role="img" aria-label="Zvíře složené ze svislých stébel"></canvas>
+    <div class="ctl"><div class="seg" id="who" role="group" aria-label="Zvíře"></div><label>Šířka stébla<input type="range" id="pitch" min="4" max="26" value="9" step=".5"></label></div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="head"><h2>Jeden člověk, čtyři světy</h2><p>Web musí prodat balení myší majiteli hada, domluvit dodávky pro celou zoo, pozvat rodinu na výlet a hosty na víkend. A přitom vyprávět o jednom člověku.</p></div>
+  <div class="two"><p>Kdyby měl každý svět vlastní styl, vznikly by čtyři weby pod jednou adresou. Kdyby byly všechny stejné, ztratila by se zoo mezi krmivy. Potřebovali jsme společný rukopis, který se v každém prostředí umí převléknout.</p><p>Proto jsme nezačali rozvržením stránek, ale prvky. Zkoušeli jsme, co unese vyprávění, co prodej a co pozvánku ven. Zůstalo jich pět. Každý řeší jinou potíž a teprve dohromady drží.</p></div>
+</section>
+
+<section class="petrol" id="stebla">
+  <div class="head"><h2>Svislá stébla</h2><p>První prvek je zároveň nosný. Obraz složený ze svislých linek, kde tmavá místa dostanou silné stéblo a světlá slabé.</p></div>
+  <figure class="demo"><div class="cv"><canvas id="c1" data-s="lvicek" data-p="9" role="img" aria-label="Lvíček zlatý, stébla se dají zavřít"></canvas></div><div class="ctl"><label>Posun stránky: stébla se zavírají<input type="range" id="shut" min="0" max="1" value="0" step=".01"></label></div><figcaption>Táhněte posuvníkem. Stébla se rozšíří, zavřou a z obrazu je klidná plocha pro text.</figcaption></figure>
+  <dl class="facts"><div><dt>Co řeší</dt><dd>Sjednotí zebru, penzion i cvrčka. Fotky z různých let a míst by vedle sebe působily jako z jiných webů.</dd></div><div><dt>Jak jsme ho upravili</dt><dd>Zvířata jsou vlastní 3D modely. Natáčejí se za kurzorem a stébla se pod ním rozestoupí jako rákosí.</dd></div><div><dt>Kde ho potkáte</dt><dd>Všude: od malých portrétů v nabídce přes tlačítka až po oponu mezi stránkami.</dd></div></dl>
+</section>
+
+<section class="orange" id="titulek">
+  <div class="head"><h2>Zvíře v titulku</h2><p>Stébla dala zvířeti tělo. Druhý prvek mu dal místo: nestojí v rámečku vedle textu, ale ve stejném prostoru jako jméno.</p></div>
+  <figure class="demo" id="d2"><div class="cv"><p class="word" aria-hidden="true">Blahož</p><canvas id="c2" data-s="titul" data-p="8" data-occ="1" data-lens=".4" role="img" aria-label="Slon stojí před jménem Blahož"></canvas></div><div class="ctl"><div class="seg" id="occ" role="group" aria-label="Překrytí"><button type="button" aria-pressed="true">Zvíře před písmem</button><button type="button" aria-pressed="false">Průhledná stébla</button></div></div><figcaption>Přepněte a uvidíte rozdíl. Když zvíře písmo zakryje, vznikne hloubka bez jediného stínu.</figcaption></figure>
+  <dl class="facts"><div><dt>Co řeší</dt><dd>Spojí člověka se zvířaty hned v první vteřině. Nemusíme psát, že k sobě patří.</dd></div><div><dt>Jak jsme ho upravili</dt><dd>Zvíře zakryje jen tolik, aby jméno šlo pořád přečíst. Na mobilu stojí pod ním.</dd></div><div><dt>Kde ho potkáte</dt><dd>Zebra na úvodní stránce, rys v Zoo Sedlec, slon u Vantary, ledňáček u kontaktu.</dd></div></dl>
+</section>
+
+<section class="white" id="pismo">
+  <div class="head"><h2>Velké písmo a jedna výrazná barva</h2><p>Kresba ze stébel je živá a hustá. Aby vedle ní obstál text, potřebuje velikost a klid kolem sebe.</p></div>
+  <figure class="demo"><div class="set"><p id="set">Od slonů ke lvíčkům zlatým</p></div><div class="ctl"><div class="seg" id="caps" role="group" aria-label="Sazba"><button type="button" aria-pressed="true">Naše sazba</button><button type="button" aria-pressed="false">Těsné verzálky</button></div><label>Řádkování <output id="lho">1,02</output><input type="range" id="lh" min=".8" max="1.3" value="1.02" step=".01"></label></div><figcaption>Zkusili jsme i těsné verzálky. Háčky a čárky v nich narazí do řádku nad sebou, a tak zůstala běžná větná sazba.</figcaption></figure>
+  <dl class="facts"><div><dt>Co řeší</dt><dd>Velký titulek vede oko, oranžová ukazuje, kam klepnout. Nic dalšího o pozornost nesoutěží.</dd></div><div><dt>Jak jsme ho upravili</dt><dd>Titulky mají hranaté patky, které snesou sousedství hrubých stébel. Plochy jsou bez stínů a zaoblení.</dd></div><div><dt>Kde ho potkáte</dt><dd>Oranžové tlačítko znamená na každé stránce totéž: tady se něco stane.</dd></div></dl>
+</section>
+
+<section class="aqua" id="prochazka">
+  <div class="head"><h2>Procházka po zastávkách</h2><p>Zoo se nedá vysvětlit seznamem. Čtvrtý prvek proto z posunu stránky udělal chůzi kolem jezírka, lemurů a tůní až k potoku.</p></div>
+  <figure class="demo"><div class="cv"><canvas id="c4" data-s="walk" data-p="7" data-lens=".4" role="img" aria-label="Procházka zoo: jezírko, lemuři, tůně, Včelínek"></canvas></div><div class="stops" id="stops" role="group" aria-label="Zastávky"><button type="button" aria-pressed="true">Jezírko</button><button type="button" aria-pressed="false">Lemuři</button><button type="button" aria-pressed="false">Tůně</button><button type="button" aria-pressed="false">Včelínek</button></div><figcaption>Klepněte na zastávku. Na webu kameru vede i samotný posun a u každé zastávky na chvíli zpomalí.</figcaption></figure>
+  <dl class="facts"><div><dt>Co řeší</dt><dd>Ukáže, že je zahrada místo, kam se dá přijet, a ne jen další odstavec o firmě.</dd></div><div><dt>Jak jsme ho upravili</dt><dd>Stránka se posouvá normálně, nic se nezasekne. Lišta dole pořád ukazuje, kde právě jste.</dd></div><div><dt>Kde ho potkáte</dt><dd>V Zoo Sedlec. Stejný princip vede i let čtyř sov, den na Blatnici a kapitoly osobního příběhu.</dd></div></dl>
+</section>
+
+<section class="rakos" id="kniha">
+  <div class="head"><h2>Kniha krmiv</h2><p>Obchod potřebuje pravý opak vyprávění: rychle najít velikost a počet. Pátý prvek je proto obyčejná kniha s řádky a tenkými linkami.</p></div>
+  <figure class="demo"><div class="book" id="book"><button type="button" aria-expanded="false" aria-controls="bk"><canvas data-s="mini" data-m="mys,1.05,.5,1.02,.5" data-p="4" data-still aria-hidden="true"></canvas><span>Mražené myši</span><span id="bkt" style="font:600 17px/1.2 var(--txt)">Rozbalit</span></button><div class="fold" id="bk"><div><table><thead><tr><th scope="col">Velikost</th><th scope="col">Hmotnost kusu</th><th scope="col">Kusů v balení</th><th scope="col">Cena</th></tr></thead><tbody id="bkb"></tbody></table></div></div></div><figcaption>Rozbalte řádek. Prázdná místa čekají na skutečné hmotnosti, balení a ceny.</figcaption></figure>
+  <dl class="facts"><div><dt>Co řeší</dt><dd>Chovatel, který kupuje pokaždé totéž, se nemusí probírat obrázky. Najde řádek a přidá balení.</dd></div><div><dt>Jak jsme ho upravili</dt><dd>Každý druh má svůj portrét ze stébel, takže i nejvěcnější stránka patří ke zbytku webu.</dd></div><div><dt>Kde ho potkáte</dt><dd>V maloobchodu jako nabídka s košíkem, ve velkoobchodu jako rozpis, který se přenese do poptávky.</dd></div></dl>
+</section>
+
+<section id="spojeni" style="padding-bottom:0">
+  <div class="head"><h2>Jak se to spojilo</h2><p>Prvky na sebe navazují. Jméno potřebovalo zvíře, zvíře potřebovalo stébla a stébla dovolila, aby barva patřila místu. Složte si to krok za krokem.</p></div>
+  <div class="stops steps" id="steps" role="group" aria-label="Kroky skládání" style="margin-top:44px"><button type="button" aria-pressed="false">Jméno</button><button type="button" aria-pressed="false">Přijde zvíře</button><button type="button" aria-pressed="false">Rozpadne se na stébla</button><button type="button" aria-pressed="true">Místo dodá barvu</button></div>
+  <div class="cv join" id="join"><p class="word" aria-hidden="true">Sedlec</p><canvas id="c6" data-s="spoj" data-p="8" data-occ="1" data-lens=".4" role="img" aria-label="Rys v rákosí před slovem Sedlec"></canvas></div>
+</section>
+
+<section class="white">
+  <div class="two" style="margin-top:0"><p>Společná jsou stébla, písmo a oranžové tlačítko. Díky nim poznáte, že jste pořád u Jindřicha Blahože. Mění se zvíře, podklad a rychlost vyprávění, a ty řeknou, jestli jste v obchodě, v zoo nebo v penzionu.</p><p>Vyprávění a prodej se přitom neperou. Kde se vypráví, tam stránku vede posun. Kde se nakupuje, tam se obraz zastaví a slovo dostanou řádky knihy.</p></div>
+  <table class="st"><thead><tr><th scope="col">Vrstva</th><th scope="col">Jak funguje na celém webu</th></tr></thead><tbody>
+  <tr><th scope="row">Typografie</th><td>Velký patkový titulek, pod ním klidný bezpatkový text. Žádné verzálky, jednopísmenné předložky nikdy nezůstanou na konci řádku.</td></tr>
+  <tr><th scope="row">Ikonografie</th><td>Místo obecných ikon čtrnáct zvířat. Každé patří k jednomu místu nebo tématu.</td></tr>
+  <tr><th scope="row">Průchod</th><td>Z úvodu vedou tři cesty: nakoupit, vyrazit na výlet, poznat Jindřicha. Z každé stránky se dá přejít na sousední téma.</td></tr>
+  <tr><th scope="row">Animace</th><td>Stébla rostou, houpou se a zavírají. Zvířata se natáčejí za kurzorem, sovy letí.</td></tr>
+  <tr><th scope="row">Posun stránky</th><td>Vede kameru v zoo, střídá den a noc na Blatnici a rozsvěcí první věty na úvodu.</td></tr>
+  <tr><th scope="row">Rozkládání</th><td>Vějíř tří projektů, řádky knihy krmiv, růst třinácti expozic pavilonu a nabídka s portréty.</td></tr>
+  </tbody></table>
+</section>
+
+<section class="aqua">
+  <div class="head"><h2>Kde to na webu najdete</h2><p>Každá stránka má jeden hlavní zážitek. Ostatní části drží zpátky, aby vynikl.</p></div>
+  <table class="st"><thead><tr><th scope="col">Stránka</th><th scope="col">Hlavní zážitek</th><th scope="col">Rozkládání</th><th scope="col">Který prvek ji nese</th></tr></thead><tbody id="mapa"></tbody></table>
+</section>
+
+<section class="led">
+  <div class="head"><h2>Barvy podle místa</h2><p>Petrolejová a oranžová jsou společné. Podklad se mění podle toho, kde právě jste, takže zoo poznáte od penzionu dřív, než si přečtete nadpis.</p></div>
+  <div class="sw" id="sw"></div>
+</section>
+
+<section class="white">
+  <div class="head"><h2>Dvě písma</h2><p>Obě jsou zdarma, umí česky a načítají se z Google Fonts.</p></div>
+  <div class="type">
+    <div><div class="s">Žížaly</div><h3 style="margin-top:20px">Eczar</h3><p>Titulky, názvy a první věty na úvodní stránce. Hranaté patky drží tvar i vedle hrubých stébel. <a href="https://github.com/rosettatype/eczar" target="_blank" rel="noopener">Písmo navrhl Vaibhav Singh a vydala Rosetta</a>. Kromě latinky obsahuje i indické písmo dévanágarí, takže by zvládlo i jméno Vantary: <span lang="hi" style="font:600 26px/1 var(--disp)">वनतारा</span></p></div>
+    <div><div class="s2">Kolik gramů váží jedna myš</div><h3 style="margin-top:20px">Instrument Sans</h3><p>Texty, tlačítka, formuláře a tabulky. Běžný text má 17 px, nikde neklesne pod 13 px. Titulky na počítači rostou až na 96 px, jméno na úvodní stránce ještě výš.</p></div>
+  </div>
+</section>
+
+<section class="petrol">
+  <div class="head"><h2>Zvířata místo ikon</h2><p>Web nemá sadu obecných ikon. Každé místo označuje zvíře, které k němu patří. Všechna jsou vlastní 3D modely převedené do stébel, takže drží stejný rukopis od malé nabídky po celou obrazovku.</p></div>
+  <div class="ani" id="ani"></div>
+</section>
+
+<section class="white">
+  <div class="head"><h2>Pohyb</h2><p>Všechno se hýbe jako rákosí: roste, houpe se, rozestoupí a zavře. Scény, které vede posun stránky, trvají tolik výšek obrazovky:</p></div>
+  <div class="bars">
+    <div><b>Úvod: stébla se zavřou</b><i style="--n:2.9">2,9</i></div>
+    <div><b>Tři projekty</b><i style="--n:3.4">3,4</i></div>
+    <div><b>Procházka zoo</b><i style="--n:5.6">5,6</i></div>
+    <div><b>Let čtyř sov</b><i style="--n:2.4">2,4</i></div>
+    <div><b>Den na Blatnici</b><i style="--n:4.2">4,2</i></div>
+  </div>
+  <table class="st"><thead><tr><th scope="col">Co se hýbe</th><th scope="col">Jak dlouho</th><th scope="col">K čemu to je</th></tr></thead><tbody>
+  <tr><th scope="row">Kresba zvířete</th><td>1,3 s</td><td>Každé stéblo naroste ve vlastní chvíli, obraz se složí před očima</td></tr>
+  <tr><th scope="row">Opona mezi stránkami</th><td>zhruba 1,1 s</td><td>18 pruhů na počítači, 9 na mobilu; barvu nové stránky odhalí najednou</td></tr>
+  <tr><th scope="row">Kniha krmiv</th><td>0,55 s</td><td>Řádek se otevře na místě, nic neodskočí</td></tr>
+  <tr><th scope="row">Nabídka</th><td>0,45 s</td><td>Dva portréty se vykreslí ve chvíli, kdy ji otevřete</td></tr>
+  <tr><th scope="row">Tlačítko</th><td>0,35 s</td><td>Pod kurzorem se zaplní stébly</td></tr>
+  </tbody></table>
+  <div class="two"><p>Kdo má v počítači nebo telefonu zapnutý omezený pohyb, uvidí hotové obrazy bez houpání, bez opony a bez plynulých přejezdů. Obsah zůstane stejný.</p><p>Na mobilu jsou stébla tenčí a scény kratší na šířku. Vějíř projektů se skládá pod sebe a tlačítka mají výšku aspoň 44 px.</p></div>
+</section>
+
+<section class="orange">
+  <div class="head"><h2>Co doplnit před spuštěním</h2><p>Texty jsou na webu přesně tak, jak přišly. Těchto pět věcí v nich zatím není, a proto jsou na webu vidět jako prázdná místa.</p></div>
+  <div class="take" style="margin-top:36px;grid-template-columns:minmax(0,1fr)"><ul style="margin:0"><li>E-mail a telefon do obchodu</li><li>Hmotnosti, počty kusů v balení, ceny a dostupnost krmiv</li><li>Podmínky přepravy mraženého zboží</li><li>Kam se mají posílat zprávy a poptávky z formulářů</li><li>Fotografie, pokud mají na webu být vedle kreseb</li></ul></div>
+</section>
+</main>
+<footer><p>Příběh designu webu Blahoz.cz. Zvířata, kresby i ukázky vznikly přímo pro něj.</p></footer>
+
+<script src="../assets.js"></script><script src="../engine.js"></script><script src="../scenes.js"></script>
+<script>
+{
+const WEB = '../';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], S = Stebla, N = SCS;
+// druh: výška, střed, spodek
+const A = { zebra: ['Zebra', 1.02, .5, 1.04], kata: ['Lemur kata', 1.0, .5, 1.02], rys: ['Rys', 1.05, .5, 1.05], sova: ['Sova', .95, .5, 1.0], slon: ['Slon', 1.05, .5, 1.06], chameleon: ['Chameleon', 1.15, .52, 1.08] };
+let k = 'zebra';
+SC.lab = (g, w, h, s) => { const a = A[k], p = SPR[k], H = Math.min(h * a[1], w * .98 * p.h / p.w); S.spr(g, k, w * a[2], h * a[3] - (k === 'sova' || k === 'chameleon' ? (h - H) * .4 : 0), H, k === 'sova' || k === 'chameleon' ? (S.calm.matches ? .1 : (s.t * .3) % 1) : s.mx); };
+SC.titul = (g, w, h, s) => { const H = Math.min(h * 1.02, w * 1.24); S.spr(g, 'slon', w * .5, h * 1.06, H, .5 + .5 * Math.sin(s.t * .5)); };
+const FO = [{ g: '#FFFFFF', p: 8, o: 0 }, { g: '#FFFFFF', p: 2.2, o: 1 }, { g: '#FFFFFF', p: 8, o: 1 }, { g: '#C9D84A', p: 8, o: 1 }];
+let step = 3, stepped = 0;
+SC.spoj = (g, w, h, s) => { if (step === 0) return; const H = Math.min(h * .9, w * .95); S.spr(g, 'rys', w * .5, h * 1.03, H, s.mx); };
+const press = (g, b) => $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b));
+const who = $('#who'); Object.entries(A).forEach(([id, a]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = a[0]; b.setAttribute('aria-pressed', id === k); b.onclick = () => { k = id; press(who, b); const s = $('#lab').slat; if (s && !S.calm.matches) s.grow = 0; if (s) s.dirty = true; }; who.append(b); });
+$('#pitch').oninput = e => { const s = $('#lab').slat; if (s) { s.pitch = +e.target.value; s.dirty = true; } };
+$('#shut').oninput = e => { const s = $('#c1').slat; if (s) { s.shut = +e.target.value; s.dirty = true; } };
+$$('#occ button').forEach((b, i) => b.onclick = () => { press($('#occ'), b); const s = $('#c2').slat; if (s) { s.occ = i ? 0 : 1; s.dirty = true; } });
+const set = $('#set'), lh = $('#lh'), line = v => { set.style.setProperty('--lh', v); lh.value = v; $('#lho').textContent = (+v).toFixed(2).replace('.', ','); };
+lh.oninput = () => line(lh.value);
+$$('#caps button').forEach((b, i) => b.onclick = () => { press($('#caps'), b); set.style.textTransform = i ? 'uppercase' : 'none'; line(i ? .9 : 1.02); });
+function toStep(i) { step = i; const j = $('#spojeni'), s = $('#c6').slat, f = FO[i]; j.style.setProperty('--g', f.g); j.style.setProperty('--i', i === 3 ? '#12382F' : '#0B3440'); if (s) { s.pitch = f.p; s.sized = false; s.dirty = true; if (!S.calm.matches && i === 1) s.grow = 0; } }
+$$('#steps button').forEach((b, i) => b.onclick = () => { press($('#steps'), b); toStep(i); }); toStep(3);
+let goal = 0; N.walk = 0;
+$$('#stops button').forEach((b, i) => b.onclick = () => { press($('#stops'), b); goal = i; });
+window.TICK = () => { const d = goal - N.walk; if (d) { N.walk = S.calm.matches || Math.abs(d) < .001 ? goal : N.walk + d * .055; $('#c4').slat.dirty = true; } };
+$('#bkb').innerHTML = ['Myší holata', 'Další velikosti', 'Dospělé myši'].map(n => `<tr><th scope="row">${n}</th>${['Hmotnost kusu', 'Kusů v balení', 'Cena'].map(l => `<td data-l="${l}"><span class="blank" role="img" aria-label="údaj chybí"></span></td>`).join('')}</tr>`).join('');
+$('#book>button').onclick = e => { const o = $('#book').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); $('#bkt').textContent = o ? 'Sbalit' : 'Rozbalit'; };
+$('#mapa').innerHTML = [
+  ['uvod', 'Úvod', 'Zebra v rákosí před jménem, stébla se zavřou a rozsvítí se první věty', 'Vějíř tří projektů', 'Zvíře v titulku a stébla'],
+  ['maloobchod', 'Maloobchod', 'Chameleon loví cvrčka', 'Kniha krmiv s košíkem', 'Kniha krmiv'],
+  ['velkoobchod', 'Velkoobchod', 'Zvířata různých oddělení a rozpis krmiv vedle nich', 'Rozpis se přenese do poptávky', 'Kniha krmiv'],
+  ['zoo-sedlec', 'Zoo Sedlec', 'Procházka po čtyřech zastávkách, pak let čtyř sov', 'Třináct expozic pavilonu vyroste', 'Procházka po zastávkách'],
+  ['ubytovani', 'Ubytování', 'Den na Blatnici od rána do noci', 'Vstupenka do zoo u penzionu', 'Procházka časem místo prostorem'],
+  ['pribeh', 'Osobní příběh', 'Čtyři kapitoly, u každé jiné zvíře', 'Obraz se překreslí s kapitolou', 'Zvíře a velké písmo'],
+  ['vantara', 'Spolupráce ve světě', 'Slon v bazénu a lvíčci na ostrůvcích lesa', 'Hejno spojí Mikulov s Indií', 'Zvíře v titulku'],
+  ['kontakt', 'Kontakt', 'Ledňáček a krátký formulář', 'Potvrzení nahradí formulář', 'Velké písmo a jedna barva']
+].map(r => `<tr><th scope="row"><a href="${WEB}#${r[0]}" target="_blank" rel="noopener">${r[1]}</a></th><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }, con = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+$('#sw').innerHTML = [
+  ['Petrolejová', 'Hlavní text, patička, noc', '#0B3440', '#E9F2EE', '#FF6A13', 'sova,.8,.5,.9,.3'], ['Oranžová', 'Tlačítka, O nás, Kontakt', '#FF6A13', '#0B3440', '#FFFFFF', 'lednacek,1.0,.5,1.04,.5'],
+  ['Ledová', 'Obchod', '#D3E6EA', '#0B3440', '#FF6A13', 'snake,1,.5,1,.4'], ['Rákosová', 'Zoo Sedlec, rozpis krmiv', '#C9D84A', '#12382F', '#F0500A', 'rys,1.15,.5,1.12,.5'],
+  ['Vodní', 'Procházka kolem jezírka', '#9BD0D3', '#0B3440', '#FF6A13', 'kata,1.02,.5,1.04,.5'], ['Mechová', 'Resort Blatnice', '#DCE8C8', '#123E2E', '#F0700A', 'chata'],
+  ['Soumraková', 'Penzion Zoo Mikulov', '#F2B5A0', '#4A1730', '#D8330F', 'zebra,1.02,.5,1.04,.5'], ['Žlutá', 'Vantara', '#FFB81C', '#3A1022', '#D9310B', 'slon,1.15,.52,1.1,.5']
+].map(([n, u, g, i, a, m]) => `<div style="--g:${g};--i:${i};--a:${a}"><canvas data-s="${m === 'chata' ? 'miniChata' : 'mini'}" data-m="${m}" data-p="5" data-still aria-hidden="true"></canvas><div class="t"><h3>${n}</h3>${u}<br><code>${g}, písmo ${i}<br>kontrast ${con(g, i).toFixed(1).replace('.', ',')} : 1</code></div></div>`).join('');
+$('#ani').innerHTML = [['zebra,1.02,.5,1.04,.5', 'Zebra: úvod, zoo'], ['kata,1.02,.5,1.04,.5', 'Lemur kata: rodiče, zoo'], ['rys,1.1,.5,1.08,.5', 'Rys: Zoo Sedlec'], ['velbloud,1.02,.5,1.04,.4', 'Velbloud: Zoo Sedlec'], ['lednacek,1.02,.5,1.05,.5', 'Ledňáček: jezírko, kontakt'], ['sova,.78,.5,.92,.3', 'Sova pálená: odchov'], ['slon,1.1,.52,1.08,.5', 'Slon: Vantara'], ['lvicek,1.25,.5,1.2,.5', 'Lvíček zlatý: O nás'], ['kosman,1.1,.5,1.05,.5', 'Kosman: osobní příběh'], ['chameleon,1.05,.5,1.04,.1', 'Chameleon: maloobchod'], ['snake,1,.5,1,.4', 'Had: obchod'], ['mys,.86,.5,.94,.5', 'Myš: krmiva'], ['potkan,.86,.5,.94,0', 'Potkan: krmiva'], ['cvrcek,.95,.5,1,.2', 'Cvrček: krmiva']].map(([m, t]) => { const [a, b] = t.split(': '); return `<figure><div class="c"><canvas data-s="mini" data-m="${m}" data-p="4.5" data-still role="img" aria-label="${a}"></canvas></div><figcaption>${a}<br><span style="font-weight:400">${b}</span></figcaption></figure>`; }).join('');
+{ const w = document.createTreeWalker($('main'), 4); let n; while (n = w.nextNode()) if (n.parentElement.tagName !== 'CODE') n.data = n.data.replace(/(^|[\s(])([kvszouaiKVSZOUAI]) (?=\S)/g, '$1$2\u00a0'); }
+S.start(); document.fonts?.ready.then(() => S.redraw());
+}
+</script>
+</body>
+</html>
