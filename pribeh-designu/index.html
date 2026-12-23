@@ -129,7 +129,7 @@ table.st thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overf
 <section class="orange" id="titulek">
   <div class="head"><h2>Zvíře v titulku</h2><p>Stébla dala zvířeti tělo. Druhý prvek mu dal místo: nestojí v rámečku vedle textu, ale ve stejném prostoru jako jméno.</p></div>
   <figure class="demo" id="d2"><div class="cv"><p class="word" aria-hidden="true">Blahož</p><canvas id="c2" data-s="titul" data-p="8" data-occ="1" data-lens=".4" role="img" aria-label="Slon stojí před jménem Blahož"></canvas></div><div class="ctl"><div class="seg" id="occ" role="group" aria-label="Překrytí"><button type="button" aria-pressed="true">Zvíře před písmem</button><button type="button" aria-pressed="false">Průhledná stébla</button></div></div><figcaption>Přepněte a uvidíte rozdíl. Když zvíře písmo zakryje, vznikne hloubka bez jediného stínu.</figcaption></figure>
-  <dl class="facts"><div><dt>Co řeší</dt><dd>Spojí jméno se zvířaty hned v první vteřině. Nemusíme psát, že k sobě patří.</dd></div><div><dt>Jak jsme ho upravili</dt><dd>Zvíře zakryje jen tolik, aby jméno šlo pořád přečíst. Na mobilu stojí pod ním.</dd></div><div><dt>Kde ho potkáte</dt><dd>Zebra na úvodní stránce, rys v Zoo Sedlec, slon u Vantary, ledňáček u kontaktu.</dd></div></dl>
+  <dl class="facts"><div><dt>Co řeší</dt><dd>Spojí jméno se zvířaty hned v první vteřině. Nemusíme psát, že k sobě patří.</dd></div><div><dt>Jak jsme ho upravili</dt><dd>Tady zvíře kousek jména zakryje, na webu stojí těsně vedle titulku. Jméno tak jde vždycky přečíst. Na mobilu stojí pod ním.</dd></div><div><dt>Kde ho potkáte</dt><dd>Zebra na úvodní stránce, rys v Zoo Sedlec, slon u Vantary, ledňáček u kontaktu.</dd></div></dl>
 </section>
 
 <section class="white" id="pismo">
@@ -246,7 +246,7 @@ window.TICK = () => { const d = goal - N.walk; if (d) { N.walk = S.calm.matches 
 $('#bkb').innerHTML = ['Myší holata', 'Další velikosti', 'Dospělé myši'].map(n => `<tr><th scope="row">${n}</th>${['Hmotnost kusu', 'Kusů v balení', 'Cena'].map(l => `<td data-l="${l}"><span class="blank" role="img" aria-label="údaj chybí"></span></td>`).join('')}</tr>`).join('');
 $('#book>button').onclick = e => { const o = $('#book').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); $('#bkt').textContent = o ? 'Sbalit' : 'Rozbalit'; };
 $('#mapa').innerHTML = [
-  ['uvod', 'Úvod', 'Zebra v rákosí před jménem, stébla se zavřou a rozsvítí se první věty', 'Vějíř zoo a ubytování', 'Zvíře v titulku a stébla'],
+  ['uvod', 'Úvod', 'Zebra v rákosí vedle jména, stébla se zavřou a rozsvítí se první věty', 'Vějíř zoo a ubytování', 'Zvíře v titulku a stébla'],
   ['maloobchod', 'Maloobchod', 'Chameleon na větvi a pod ním kniha krmiv', 'Kniha krmiv s košíkem', 'Kniha krmiv'],
   ['objednavka', 'Objednávka', 'Souhrn košíku a krátký formulář', 'Číslo objednávky nahradí formulář', 'Velké písmo a jedna barva'],
   ['velkoobchod', 'Velkoobchod', 'Zvířata různých oddělení a rozpis krmiv vedle nich', 'Rozpis se přenese do poptávky', 'Kniha krmiv'],
