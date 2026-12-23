@@ -118,16 +118,19 @@
       <h2>Nezávazná poptávka</h2>
       <p>Stačí nám orientační přehled. Pokud některý údaj ještě neznáte, doplníme ho společně.</p>
       <div class="two">
-        <label>Jméno a organizace<input id="v-jmeno" autocomplete="name" required></label>
-        <label>E-mail<input id="v-email" type="email" autocomplete="email" required></label>
-        <label>Telefon<input id="v-tel" type="tel" autocomplete="tel"></label>
-        <label>Místo a země dodání<input id="v-misto"></label>
+        <label>Jméno a organizace<input id="v-jmeno" autocomplete="name" maxlength="120" required></label>
+        <label>E-mail<input id="v-email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Telefon<input id="v-tel" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Místo a země dodání<input id="v-misto" maxlength="240"></label>
       </div>
       <fieldset><legend>Krmiva</legend><p id="v-help" class="help">U každé položky uveďte druh, velikost nebo hmotnost jednoho kusu a přibližné množství na jednu dodávku. Připište, kdy byste chtěli začít odebírat.</p><div id="rows"></div><button type="button" class="b l" id="add">Přidat další položku</button></fieldset>
+      <label class="pry" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
       <button class="b" type="submit">Odeslat nezávaznou poptávku</button>
       <p class="err" role="alert"></p>
+      <div class="fail" role="alert" tabindex="-1" hidden></div>
+      <p class="help">Údaje použijeme jen k vyřízení poptávky. <a href="#informace">Jak s nimi zacházíme</a></p>
     </form>
-    <div class="done" id="fv-ok" tabindex="-1" hidden><h2>Děkujeme za poptávku.</h2><p>Projdeme váš seznam a ozveme se vám ohledně dostupnosti, ceny a možností dopravy.</p><p class="note">Tohle je náhled webu. Formulář zatím nic neodesílá.</p><button type="button" class="b l" data-again="fv">Vyplnit znovu</button></div>
+    <div class="done" id="fv-ok" tabindex="-1" hidden><h2>Děkujeme za poptávku.</h2><p>Projdeme váš seznam a ozveme se vám ohledně dostupnosti, ceny a možností dopravy.</p><p class="rec"></p><p class="note">Tohle je náhled webu. Formulář zatím nic neodesílá.</p><button type="button" class="b l" data-again="fv">Vyplnit znovu</button></div>
   </section>
 </article>
 
@@ -250,17 +253,20 @@
 <article class="page" id="p-kontakt" hidden>
   <section class="top con orange">
     <canvas data-s="lednacek" data-p="8" data-sway="2" data-lens=".45" role="img" aria-label="Ledňáček na stéble"></canvas>
-    <div class="tx"><h1>Kontakt</h1><h2>S čím vám můžeme pomoci?</h2><p>Máte dotaz ke krmivu nebo nabídku spolupráce? Napište nám pár řádků a přidejte e-mail, na kterém vás zastihneme. Pokud se ptáte na objednávku, připište i její číslo.</p></div>
+    <div class="tx"><h1>Kontakt</h1><h2>S čím vám můžeme pomoci?</h2><p>Máte dotaz ke krmivu nebo nabídku spolupráce? Napište nám pár řádků a přidejte e-mail, na kterém vás zastihneme. Pokud se ptáte na objednávku, připište i její číslo.</p><p class="ostre">E-mail: <a href="mailto:web@blahoz.cz">web@blahoz.cz</a></p></div>
     <div class="paper">
     <form id="fk" novalidate>
-      <label>Jméno a příjmení<input id="k-jmeno" autocomplete="name" required></label>
-      <label>E-mail<input id="k-email" type="email" autocomplete="email" required></label>
-      <label>Téma zprávy<input id="k-tema"></label>
-      <label>Zpráva<textarea id="k-zprava" rows="5" required></textarea></label>
+      <label>Jméno a příjmení<input id="k-jmeno" autocomplete="name" maxlength="120" required></label>
+      <label>E-mail<input id="k-email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Téma zprávy<input id="k-tema" maxlength="160"></label>
+      <label>Zpráva<textarea id="k-zprava" rows="5" maxlength="6000" required></textarea></label>
       <p class="cta"><button class="b" type="submit">Odeslat zprávu</button><a class="b l" href="#velkoobchod" data-jump="poptavka">Poptat větší odběr krmiv</a></p>
+      <label class="pry" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
       <p class="err" role="alert"></p>
+      <div class="fail" role="alert" tabindex="-1" hidden></div>
+      <p class="help">Údaje použijeme jen k vyřízení zprávy. <a href="#informace">Jak s nimi zacházíme</a></p>
     </form>
-    <div class="done" id="fk-ok" tabindex="-1" hidden><h2>Děkujeme, zprávu jsme dostali.</h2><p>Odpovíme vám na uvedený e-mail.</p><p class="note">Tohle je náhled webu. Formulář zatím nic neodesílá.</p><button type="button" class="b l" data-again="fk">Napsat další zprávu</button></div>
+    <div class="done" id="fk-ok" tabindex="-1" hidden><h2>Děkujeme, zprávu jsme dostali.</h2><p>Odpovíme vám na uvedený e-mail.</p><p class="rec"></p><p class="note">Tohle je náhled webu. Formulář zatím nic neodesílá.</p><button type="button" class="b l" data-again="fk">Napsat další zprávu</button></div>
     </div>
   </section>
   <section class="visit">
@@ -272,17 +278,61 @@
     </div>
   </section>
 </article>
+
+<!-- OBJEDNÁVKA -->
+<article class="page" id="p-objednavka" hidden>
+  <section class="req ord led">
+    <div class="tx"><h1>Objednávka</h1>
+      <p>Objednávku si projdeme a e-mailem vám potvrdíme dostupnost, konečnou cenu, dopravu a termín. Závazná bude, až naši nabídku odsouhlasíte.</p>
+      <ul id="o-list"></ul>
+      <p id="o-sum" aria-live="polite"></p>
+      <p class="cta"><a class="b l" href="#maloobchod" data-jump="krmivo">Přidat další krmivo</a></p></div>
+    <form id="fo" novalidate>
+      <h2>Komu a kam</h2>
+      <div class="two">
+        <label>Jméno a příjmení<input id="o-jmeno" autocomplete="name" maxlength="120" required></label>
+        <label>E-mail<input id="o-email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Telefon (nepovinné)<input id="o-tel" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Kam zboží dodat<input id="o-misto" autocomplete="street-address" maxlength="240" aria-describedby="o-help" required></label>
+      </div>
+      <p id="o-help" class="help">Napište ulici, obec a PSČ. Podle místa navrhneme dopravu mraženého zboží.</p>
+      <label>Poznámka (nepovinné)<textarea id="o-poznamka" rows="4" maxlength="2000"></textarea></label>
+      <label class="pry" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+      <button class="b" type="submit">Odeslat nezávaznou objednávku</button>
+      <p class="err" role="alert"></p>
+      <div class="fail" role="alert" tabindex="-1" hidden></div>
+      <p class="help">Údaje použijeme jen k vyřízení objednávky. <a href="#informace">Jak s nimi zacházíme</a></p>
+    </form>
+    <div class="done" id="fo-ok" tabindex="-1" hidden><h2>Děkujeme za objednávku.</h2><p>Projdeme ji a potvrdíme vám dostupnost, konečnou cenu, dopravu a termín.</p><p class="rec"></p><p class="note">Tohle je náhled webu. Formulář zatím nic neodesílá.</p><a class="b l" href="#maloobchod">Zpět ke krmivům</a></div>
+    <div class="done" id="fo-nic" hidden><h2>Košík je zatím prázdný.</h2><p>Vyberte si krmivo a počet balení, pak se sem vraťte objednávku dokončit.</p><a class="b" href="#maloobchod" data-jump="krmivo">Vybrat krmivo</a></div>
+  </section>
+</article>
+
+<!-- INFORMACE PRO ZÁKAZNÍKY -->
+<article class="page" id="p-informace" hidden>
+  <section class="law white"><h1>Informace pro zákazníky</h1>
+    <div class="cols">
+      <div><h2>Jak objednávka probíhá</h2><p>Objednávka z webu je nezávazná. Po odeslání dostanete její číslo a e-mail, že dorazila.</p><p>Potom vám pošleme nabídku s dostupností, konečnou cenou včetně dopravy, termínem a obchodními podmínkami. Kupní smlouva vznikne, až nabídku výslovně přijmete.</p></div>
+      <div><h2>Kdo prodává</h2><p>Jindřich Blahož, Řemíčov 29, 391 43 Řemíčov, IČO 74174347. Napsat nám můžete na web@blahoz.cz.</p></div>
+      <div><h2>Jaké údaje potřebujeme</h2><p>K objednávce jméno, e-mail, místo dodání a krmivo, které chcete. U poptávky a zprávy stačí jméno, e-mail a to, s čím vám máme pomoct. Telefon je dobrovolný.</p><p>Údaje používáme jen k vyřízení toho, o co jste nám napsali, tedy k jednání o smlouvě a k jejímu splnění. Bez nich vám neodpovíme, souhlas k tomu ale dávat nemusíte.</p><p>Aby formulář nikdo nezneužil, web si při odeslání dočasně uloží otisk vaší IP adresy.</p></div>
+      <div><h2>Kdo je uvidí a jak dlouho</h2><p>Správcem údajů je Jindřich Blahož. Web a poštu pro něj provozuje WEDOS. Adresu a kontakt předáme dopravci, na kterém se s vámi domluvíme.</p><p>Kopie zpráv na serveru webu mažeme po roce, stejně tak e-maily, ze kterých nevznikl obchod. Doklady o prodeji uchováváme po dobu, kterou ukládá zákon.</p></div>
+      <div><h2>Vaše práva</h2><p>Můžete se zeptat, jaké údaje o vás máme, a nechat je opravit, vymazat nebo předat jinam. Můžete také omezit jejich používání nebo proti němu vznést námitku. Stačí napsat na web@blahoz.cz.</p><p>Stížnost řeší <a href="https://uoou.gov.cz" target="_blank" rel="noopener">Úřad pro ochranu osobních údajů</a>.</p></div>
+      <div><h2>Cookies a písma</h2><p>Reklamní ani měřicí cookies web nepoužívá. Obsah košíku si pamatuje jen váš prohlížeč. Ochrana serveru si může uložit technickou cookie.</p><p>Písma se načítají ze služby Google Fonts, Google při tom vidí vaši IP adresu.</p></div>
+      <div><h2>Když se nedohodneme</h2><p>Spotřebitelům pomáhá řešit spory mimo soud <a href="https://coi.gov.cz/informace-o-adr/" target="_blank" rel="noopener">Česká obchodní inspekce</a>.</p></div>
+    </div></section>
+</article>
 </main>
 
 <footer class="petrol">
   <canvas data-s="pata" data-p="7" data-inv="1" data-sway="3" data-lens=".4" aria-hidden="true"></canvas>
   <div class="tx"><p class="who">Jindřich Blahož</p><p>Krmiva pro zoologické zahrady a chovatele. Chov vzácných druhů zvířat.</p><p>Řemíčov 29, 391 43 Řemíčov, IČO 74174347</p></div>
-  <nav aria-label="Patička"><a href="#maloobchod">Maloobchod</a><a href="#velkoobchod">Velkoobchod</a><a href="#zoo-sedlec">Zoo Sedlec</a><a href="#ubytovani">Ubytování</a><a href="#pribeh">Osobní příběh</a><a href="#vantara">Spolupráce ve světě</a><a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Patička"><a href="#maloobchod">Maloobchod</a><a href="#velkoobchod">Velkoobchod</a><a href="#zoo-sedlec">Zoo Sedlec</a><a href="#ubytovani">Ubytování</a><a href="#pribeh">Osobní příběh</a><a href="#vantara">Spolupráce ve světě</a><a href="#kontakt">Kontakt</a><a href="#informace">Informace pro zákazníky</a></nav>
 </footer>
 
-<div id="cart" hidden><p aria-live="polite"></p><button type="button" class="b l" id="cart-x">Vyprázdnit</button><a class="b" href="#kontakt" data-topic="Dotaz ke krmivu" data-cart>Poslat jako dotaz</a></div>
+<div id="cart" hidden><p aria-live="polite"></p><button type="button" class="b l" id="cart-x">Vyprázdnit</button><a class="b" href="#objednavka">Pokračovat k objednávce</a></div>
 <div id="opona" aria-hidden="true"></div>
 
+<script src="krmiva.js"></script>
 <script src="assets.js"></script>
 <script src="engine.js"></script>
 <script src="scenes.js"></script>

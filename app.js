@@ -8,9 +8,18 @@ const P = {
   'uvod': [Z, 'Krmiva pro chovatele a zoologické zahrady, příběh Zoo Sedlec u Mikulova a pozvání do Resortu Blatnice a Penzionu Zoo Mikulov.'],
   'maloobchod': ['Mražené myši, potkani a krmný hmyz – Blahoz.cz', 'Vyberte si myší holata, mražené myši a potkany z vlastního chovu nebo krmný hmyz. Nabízíme cvrčky i sarančata.'],
   'velkoobchod': ['Velkoobchod s krmivy pro zoo a prodejny – Blahoz.cz', 'Poptávejte dodávky krmných hlodavců a hmyzu pro zoo, prodejny a větší chovy v Česku, Německu, Polsku a Rakousku.'],
-  'zoo-sedlec': PR, 'ubytovani': PR, 'pribeh': ON, 'vantara': ON, 'kontakt': [Z, 'Krmiva pro chovatele a zoologické zahrady, příběh Zoo Sedlec u Mikulova a pozvání do Resortu Blatnice a Penzionu Zoo Mikulov.']
+  'zoo-sedlec': PR, 'ubytovani': PR, 'pribeh': ON, 'vantara': ON, 'objednavka': ['Objednávka krmiva – Blahoz.cz', 'Dokončete objednávku mražených hlodavců a krmného hmyzu. Dostupnost, cenu a dopravu vám potvrdíme e-mailem.'],
+  'informace': ['Informace pro zákazníky – Blahoz.cz', 'Jak probíhá objednávka krmiva a jak zacházíme s vašimi údaji.'], 'kontakt': [Z, 'Krmiva pro chovatele a zoologické zahrady, příběh Zoo Sedlec u Mikulova a pozvání do Resortu Blatnice a Penzionu Zoo Mikulov.']
 };
-let cart = {}; const list = () => Object.entries(cart).filter(e => e[1]).map(([k, n]) => `${k} ${n}×`);
+// cena omylem zapsaná v uvozovkách platí taky
+Object.values(window.KRMIVA || {}).flat().forEach(p => { if (typeof p.cena === 'string' && p.cena.trim() && !isNaN(p.cena)) p.cena = +p.cena; });
+const OSTRY = document.documentElement.hasAttribute('data-provoz'); // nastaví sestavení pro blahoz.cz, jinde je web jen náhled
+const KRM = window.KRMIVA || {}, ZB = Object.fromEntries(Object.values(KRM).flat().map(p => [p.id, p])), pryc = p => /vyprod/i.test(p.dostupnost || '');
+const kc = n => n.toLocaleString('cs-CZ', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + '\u00a0Kč';
+const clean = c => Object.fromEntries(Object.entries(c || {}).filter(([k, n]) => ZB[k] && !pryc(ZB[k]) && Number.isInteger(n) && n > 0).map(([k, n]) => [k, Math.min(999, n)]));
+let cart = {}; try { cart = clean(JSON.parse(localStorage.getItem('blahoz-kosik'))); } catch (e) {}
+const inCart = () => Object.entries(cart).filter(e => e[1]), list = () => inCart().map(([k, n]) => `${ZB[k].nazev} ${n}×`);
+const total = () => inCart().length && inCart().every(([k]) => typeof ZB[k].cena === 'number') ? inCart().reduce((s, [k, n]) => s + ZB[k].cena * n, 0) : null;
 let page = null, el = null, jump = null, busy = 0;
 const op = $('#opona'); op.innerHTML = '<i></i>'.repeat(innerWidth < 700 ? 9 : 18); $$('i', op).forEach((e, i) => e.style.transitionDelay = (i * 37 % 100) * 1.3 + 'ms');
 function put(k) {
@@ -19,10 +28,10 @@ function put(k) {
   $$('#menu a, footer nav a').forEach(a => a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $$('canvas', el).forEach(c => { if (c.slat && !calm.matches && !c.dataset.nogrow) c.slat.grow = 0; });
   const t = jump && document.getElementById(jump); jump = null; if (t) t.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
-  N.kap = N.kapT = undefined; $('#cart').hidden = k !== 'maloobchod' || !list().length; tick();
+  if (k === 'objednavka' && list().length) $('#fo-ok').hidden = true; N.kap = N.kapT = undefined; paint(); $('#cart').hidden = k !== 'maloobchod' || !list().length; tick();
 }
 function go(first) {
-  let k = location.hash.slice(1); if (!P[k]) k = 'uvod'; if (k === page) return;
+  let k = location.hash.slice(1); if (!P[k]) k = 'uvod'; if (k === page) { ++busy; jump = null; op.className = ''; return; }
   closeMenu(); const n = ++busy;
   if (first || calm.matches) return put(k);
   op.className = 'go'; op.offsetWidth; op.className = 'go in';
@@ -33,9 +42,9 @@ addEventListener('hashchange', () => go());
 const glide = (y) => scrollTo({ top: y, behavior: calm.matches ? 'instant' : 'smooth' });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) { if (!e.target.closest('#menu')) $$('#menu button').forEach(b => b.setAttribute('aria-expanded', false)); return; }
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; jump = null;
   if (a.dataset.skip !== undefined) { e.preventDefault(); const h = $('h1', el); h.tabIndex = -1; h.focus(); return; }
   if (a.dataset.topic) $('#k-tema').value = a.dataset.topic;
-  if (a.dataset.cart !== undefined) $('#k-zprava').value = 'Mám zájem o: ' + list().join(', ') + '.';
   if (a.dataset.fill !== undefined) { setRows([['Pavilon plazů: myší holata', ''], ['Pavilon plazů: potkani, různé velikosti', ''], ['Drobní primáti: cvrčci', '']]); }
   const same = a.getAttribute('href') === '#' + page;
   if (a.dataset.jump) { if (same) { e.preventDefault(); const t = document.getElementById(a.dataset.jump); glide(t.getBoundingClientRect().top + scrollY - 60); } else jump = a.dataset.jump; }
@@ -45,6 +54,7 @@ document.addEventListener('click', e => {
 // ---------- nabídka ----------
 const menu = $('#menu'), burger = $('#burger');
 function closeMenu() { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow = ''; $$('button', menu).forEach(b => b.setAttribute('aria-expanded', false)); }
+matchMedia('(min-width:901px)').addEventListener('change', closeMenu); // po otočení tabletu nesmí zůstat zamčený posun
 burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; regrow(menu); };
 const regrow = r => $$('canvas', r).forEach(c => { if (c.slat && !calm.matches) c.slat.grow = 0; });
 $$('.g>button', menu).forEach(b => b.onclick = () => { const o = b.getAttribute('aria-expanded') !== 'true'; $$('button', menu).forEach(x => x.setAttribute('aria-expanded', false)); b.setAttribute('aria-expanded', o); if (o) regrow(b.nextElementSibling); });
@@ -105,32 +115,81 @@ $$('button', stops).forEach((b, i) => b.onclick = () => to(walk, i / 3));
 $$('.spine', fan).forEach((b, i) => b.onclick = () => to(fan, i / 2));
 
 // ---------- krmiva: rozbalovací kniha a košík ----------
-const FEED = { mysi: ['Myší holata', 'Další velikosti', 'Dospělé myši'], potkani: ['Menší potkani', 'Střední potkani', 'Větší potkani'], hmyz: ['Cvrčci', 'Sarančata'] };
-function paint() { $$('.qty').forEach(q => $('output', q).textContent = cart[q.dataset.k] || 0); const l = list(); $('#cart').hidden = !l.length || page !== 'maloobchod'; $('#cart p').textContent = 'Košík: ' + l.join(', '); snap(); }
+const stepper = p => pryc(p) ? '<span class="off">Vyprodáno</span>' : `<span class="qty" data-k="${p.id}"><button type="button" aria-label="${p.nazev}: ubrat balení">−</button><output>0</output><button type="button" aria-label="${p.nazev}: přidat balení">+</button></span>`;
+function paint() {
+  $$('.qty').forEach(q => $('output', q).textContent = cart[q.dataset.k] || 0); const l = list(), t = total();
+  $('#cart').hidden = !l.length || page !== 'maloobchod'; $('#cart p').textContent = 'Košík: ' + l.join(', ') + (t === null ? '' : ', ' + kc(t));
+  if (page === 'objednavka') { const ok = !$('#fo-ok').hidden, L = $('#o-list'); if (inCart().map(e => e[0]).join() !== (L.dataset.k || '')) { L.dataset.k = inCart().map(e => e[0]).join(); L.innerHTML = inCart().map(([k]) => { const p = ZB[k], i = [p.hmotnost || p.velikost, p.kusu && p.kusu + ' ks v balení', typeof p.cena === 'number' && kc(p.cena) + ' za balení'].filter(Boolean).join(', '); return `<li><span><b>${p.nazev}</b>${i ? `<small>${i}</small>` : ''}</span>${stepper(p)}</li>`; }).join(''); return paint(); }
+    $('#o-sum').textContent = !l.length ? '' : t === null ? 'Počty jsou v baleních. Cenu vám pošleme v nabídce.' : `Součet bez dopravy: ${kc(t)}`;
+    $('#fo').hidden = ok || !l.length; $('#fo-nic').hidden = ok || !!l.length; $('.ord .cta').hidden = ok || !l.length; }
+  try { localStorage.setItem('blahoz-kosik', JSON.stringify(cart)); } catch (e) {}
+  snap();
+}
 $$('.row').forEach(r => {
-  const k = r.dataset.feed, b = $('.tx .b', r), bug = k === 'hmyz', H = [bug ? 'Druh' : 'Velikost', bug ? 'Velikost' : 'Hmotnost kusu', 'Kusů v balení', 'Cena', 'Dostupnost', 'Počet balení'];
-  $('.fold>div', r).innerHTML = `<table class="led-t"><thead><tr>${H.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${FEED[k].map(n => `<tr><th scope="row">${n}</th>${H.slice(1, 5).map(h => `<td data-l="${h}"><span class="blank" role="img" aria-label="údaj chybí"></span></td>`).join('')}<td><span class="qty" data-k="${n}"><button type="button" aria-label="${n}: ubrat balení">−</button><output>0</output><button type="button" aria-label="${n}: přidat balení">+</button></span></td></tr>`).join('')}</tbody></table><p class="note">Náhled: skutečné položky, hmotnosti, balení, ceny a dostupnost se doplní před spuštěním.</p>`;
+  const k = r.dataset.feed, b = $('.tx .b', r), bug = k === 'hmyz', it = KRM[k] || [], vse = it.every(p => (p.hmotnost || p.velikost) && p.kusu && typeof p.cena === 'number');
+  // prázdné sloupce ostrý web vynechá, náhled na nich ukazuje, co je potřeba doplnit
+  const C = [bug ? ['Velikost', p => p.velikost] : ['Hmotnost kusu', p => p.hmotnost], ['Kusů v balení', p => p.kusu], ['Cena', p => typeof p.cena === 'number' ? kc(p.cena) : ''], ['Dostupnost', p => p.dostupnost]].filter(c => !OSTRY || it.some(c[1]));
+  $('.fold>div', r).innerHTML = `<table class="led-t"><thead><tr>${[bug ? 'Druh' : 'Velikost', ...C.map(c => c[0]), 'Počet balení'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${it.map(p => `<tr><th scope="row">${p.nazev}</th>${C.map(([h, f]) => `<td data-l="${h}">${f(p) || (OSTRY ? 'potvrdíme' : '<span class="blank" role="img" aria-label="údaj chybí"></span>')}</td>`).join('')}<td>${stepper(p)}</td></tr>`).join('')}</tbody></table>${vse ? '' : `<p class="note">${OSTRY ? 'Hmotnost, počet kusů a cenu vám potvrdíme e-mailem, než bude objednávka závazná.' : 'Náhled: skutečné položky, hmotnosti, balení, ceny a dostupnost se doplní před spuštěním.'}</p>`}`;
   b.onclick = () => { const o = r.classList.toggle('open'); b.setAttribute('aria-expanded', o); };
 });
-$('.feed').addEventListener('click', e => { const q = e.target.closest('.qty'), b = e.target.closest('.qty button'); if (!b) return; const k = q.dataset.k; cart[k] = Math.max(0, (cart[k] || 0) + (b === q.firstElementChild ? -1 : 1)); paint(); });
+document.addEventListener('click', e => { const b = e.target.closest('.qty button'); if (!b) return; const q = b.parentNode, k = q.dataset.k; cart[k] = Math.max(0, Math.min(999, (cart[k] || 0) + (b === q.firstElementChild ? -1 : 1))); if (!cart[k]) delete cart[k]; const kde = q.closest('#o-list'); paint(); if (kde && !document.contains(b)) ($(`#o-list [data-k="${k}"] button:last-child`) || $('#o-list button') || $('#fo-nic a')).focus(); });
 $('#cart-x').onclick = () => { cart = {}; paint(); };
 
 // ---------- formuláře ----------
 const rows = $('#rows'); let rid = 0;
-function addRow(a = '', b = '') { const i = ++rid, d = document.createElement('div'); d.className = 'it'; d.innerHTML = `<label>Požadované krmivo<input id="v-k${i}" aria-describedby="v-help"></label><label>Množství a četnost odběru<input id="v-m${i}" aria-describedby="v-help"></label><button type="button" aria-label="Odebrat položku">×</button>`; const f = $$('input', d); f[0].value = a; f[1].value = b; $('button', d).onclick = () => { if (rows.children.length > 1) { d.remove(); } else f.forEach(x => x.value = ''); snap(); }; rows.append(d); return f[0]; }
+function addRow(a = '', b = '') { const i = ++rid, d = document.createElement('div'); d.className = 'it'; d.innerHTML = `<label>Požadované krmivo<input id="v-k${i}" maxlength="1000" aria-describedby="v-help"></label><label>Množství a četnost odběru<input id="v-m${i}" maxlength="1000" aria-describedby="v-help"></label><button type="button" aria-label="Odebrat položku">×</button>`; const f = $$('input', d); f[0].value = a; f[1].value = b; $('button', d).onclick = () => { if (rows.children.length > 1) { d.remove(); } else f.forEach(x => x.value = ''); snap(); }; rows.append(d); return f[0]; }
 const getRows = () => $$('.it', rows).map(d => $$('input', d).map(i => i.value)), setRows = l => { rows.innerHTML = ''; (l.length ? l : [['', '']]).forEach(r => addRow(...r)); };
 setRows([]); $('#add').onclick = () => { addRow().focus(); snap(); };
-for (const [id, msg] of [['fv', 'Doplňte prosím jméno a platný e-mail.'], ['fk', 'Doplňte prosím jméno, platný e-mail a zprávu.']]) {
-  const f = $('#' + id), ok = $('#' + id + '-ok');
-  f.addEventListener('submit', e => { e.preventDefault(); const bad = $$('[required]', f).filter(i => { const b = !i.value.trim() || !i.checkValidity(); i.setAttribute('aria-invalid', b); return b; }); $('.err', f).textContent = bad.length ? msg : ''; if (bad.length) return bad[0].focus(); f.reset(); if (id === 'fv') setRows([]); f.hidden = true; ok.hidden = false; ok.focus(); snap(); });
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+const val = i => document.getElementById(i).value.trim();
+const FORM = {
+  fv: { typ: 'poptavka', msg: 'Doplňte prosím jméno a platný e-mail.', pole: { jmeno: 'v-jmeno', email: 'v-email' }, data: () => ({ jmeno: val('v-jmeno'), email: val('v-email'), telefon: val('v-tel'), misto: val('v-misto'), radky: getRows().filter(r => r.join('').trim()).map(([krmivo, mnozstvi]) => ({ krmivo, mnozstvi })) }),
+    text: d => ['Nezávazná poptávka krmiv', [...d.radky.map(r => `- ${r.krmivo}: ${r.mnozstvi}`), '', `Jméno a organizace: ${d.jmeno}`, `Telefon: ${d.telefon}`, `Místo dodání: ${d.misto}`]], hotovo: r => `Číslo poptávky je ${r.cislo}.`, po: () => setRows([]) },
+  fk: { typ: 'zprava', msg: 'Doplňte prosím jméno, platný e-mail a zprávu.', pole: { jmeno: 'k-jmeno', email: 'k-email', zprava: 'k-zprava' }, data: () => ({ jmeno: val('k-jmeno'), email: val('k-email'), tema: val('k-tema'), zprava: val('k-zprava') }),
+    text: d => [d.tema || 'Zpráva z webu', [d.zprava, '', d.jmeno]], hotovo: () => '', po: () => {} },
+  fo: { typ: 'objednavka', msg: 'Doplňte prosím jméno, platný e-mail a adresu.', pole: { jmeno: 'o-jmeno', email: 'o-email', misto: 'o-misto' }, data: () => ({ jmeno: val('o-jmeno'), email: val('o-email'), telefon: val('o-tel'), misto: val('o-misto'), poznamka: val('o-poznamka'), polozky: inCart().map(([id, pocet]) => ({ id, pocet })) }),
+    text: d => ['Objednávka krmiva', [...d.polozky.map(p => `- ${ZB[p.id].nazev}: ${p.pocet}× balení`), '', `Jméno: ${d.jmeno}`, `Telefon: ${d.telefon}`, `Kam dodat: ${d.misto}`, `Poznámka: ${d.poznamka}`]], hotovo: r => `Číslo objednávky je ${r.cislo}.${r.celkem === null || r.celkem === undefined ? '' : ` Součet bez dopravy je ${kc(r.celkem)}.`}`, po: () => { cart = {}; } }
+};
+async function posli(data) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 60000);
+  try { const r = await fetch('api/odeslat.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: c.signal }); let j = null; try { j = await r.json(); } catch (e) {} if (r.ok && j && j.ok === true) return j; throw Object.assign(new Error('odeslani'), { kod: r.status, j: j || {} }); }
+  finally { clearTimeout(t); }
+}
+function selhalo(f, F, d, e) {
+  const [pred, r] = F.text(d), text = r.join('\n'), j = e.j || {}, box = $('.fail', f);
+  const proc = j.chyba === 'vyprodano' ? `Položku ${j.polozka} jsme mezitím vyprodali. Odeberte ji prosím z košíku.` : ['nespusteno', 'nenastaveno'].includes(j.chyba) ? 'Formulář teď zprávy nepřijímá.' : e.kod === 429 ? 'Formulář teď přijal příliš mnoho zpráv. Zkuste to prosím za hodinu.' : e.kod === 409 ? 'Předchozí pokus se ještě odesílá. Počkejte prosím minutu a zkuste to znovu.' : 'Odeslání se nepovedlo. Vyplněné údaje tu zůstaly, zkuste to prosím znovu.';
+  box.innerHTML = '<p></p><p>Můžete nám také napsat na <a></a>.</p><button type="button" class="b l">Zkopírovat text</button>'; $('p', box).textContent = proc;
+  const a = $('a', box); a.textContent = 'web@blahoz.cz'; a.href = `mailto:web@blahoz.cz?subject=${encodeURIComponent(pred)}&body=${encodeURIComponent(text.slice(0, 1500))}`;
+  $('button', box).onclick = async ev => { try { await navigator.clipboard.writeText(`${pred}\n\n${text}`); ev.target.textContent = 'Zkopírováno'; } catch (x) { ev.target.textContent = 'Kopírování prohlížeč nepovolil'; } };
+  box.hidden = false; box.focus();
+}
+for (const [id, F] of Object.entries(FORM)) {
+  const f = $('#' + id), ok = $('#' + id + '-ok'), go = $('[type=submit]', f), nap = go.textContent; let klic = uid();
+  const chyba = L => { $$('[aria-invalid=true]', f).forEach(i => i.removeAttribute('aria-invalid')); L.forEach(i => i.setAttribute('aria-invalid', true)); $('.err', f).textContent = L.length ? F.msg : ''; if (L.length) L[0].focus(); return L.length; };
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (go.disabled) return; $('.fail', f).hidden = true;
+    if (chyba($$('[required]', f).filter(i => !i.value.trim() || !i.checkValidity()))) return;
+    const d = F.data(); let r = null;
+    if (OSTRY) {
+      go.disabled = true; go.textContent = 'Odesíláme…'; f.setAttribute('aria-busy', true);
+      try { r = await posli({ typ: F.typ, id: klic, web: $('[name=web]', f).value, ...d }); }
+      catch (x) { const p = (x.j && x.j.pole || []).map(n => document.getElementById(F.pole[n])).filter(Boolean); if (!chyba(p)) selhalo(f, F, d, x); return; }
+      finally { go.disabled = false; go.textContent = nap; f.removeAttribute('aria-busy'); }
+    }
+    klic = uid(); $('.rec', ok).textContent = r ? [F.hotovo(r), r.potvrzeni ? `Potvrzení o přijetí jsme poslali na ${d.email}.` : ''].filter(Boolean).join(' ') : '';
+    f.reset(); F.po(); f.hidden = true; ok.hidden = false; paint(); ok.focus(); if (ok.getBoundingClientRect().top < 0) ok.scrollIntoView({ block: 'center' });
+  });
   f.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); snap(); });
-  $(`[data-again=${id}]`).onclick = () => { ok.hidden = true; f.hidden = false; $('input', f).focus(); };
+  const zn = $(`[data-again=${id}]`); if (zn) zn.onclick = () => { ok.hidden = true; f.hidden = false; $('input', f).focus(); };
 }
 // rozepsaný obsah přežije novou verzi stránky
-const FI = ['v-jmeno', 'v-email', 'v-tel', 'v-misto', 'k-jmeno', 'k-email', 'k-tema', 'k-zprava'];
+const FI = ['v-jmeno', 'v-email', 'v-tel', 'v-misto', 'k-jmeno', 'k-email', 'k-tema', 'k-zprava', 'o-jmeno', 'o-email', 'o-tel', 'o-misto', 'o-poznamka'];
 function snap() { window.claude?.hot?.snapshot(() => ({ f: FI.map(i => [i, document.getElementById(i).value]), r: getRows(), c: cart })); }
-function boot(d) { d = d || {}; (d.f || []).forEach(([i, v]) => { const e = document.getElementById(i); if (e) e.value = v; }); if (d.r) setRows(d.r); if (d.c) { cart = d.c; paint(); } }
+function boot(d) { d = d || {}; (d.f || []).forEach(([i, v]) => { const e = document.getElementById(i); if (e) e.value = v; }); if (d.r) setRows(d.r); if (d.c) { cart = clean(d.c); paint(); } }
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+
+// vytištěný QR kód vede na náhled na GitHubu: jakmile blahoz.cz přijímá objednávky, náhled návštěvníka pošle tam
+if (location.hostname.endsWith('.github.io')) fetch('https://blahoz.cz/api/stav.php', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(j => { if (j.web === 'blahoz.cz' && j.provoz === true) location.replace('https://blahoz.cz/' + location.hash); }).catch(() => {});
 
 go(true); S.start(); document.fonts?.ready.then(() => S.redraw());
 }
